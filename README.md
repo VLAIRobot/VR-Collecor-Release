@@ -1,34 +1,27 @@
-# X1 VR SDK v1.1.0 更新说明
+# X1 VR SDK 1.2.0
 
-## 优化
+Linux / CPython 3.10 客户交付包，包含 x86_64、aarch64 wheel、使用文档和多相机 ROS 2 源码。
 
-- 提升机械臂控制平滑度，遥操作体验更丝滑
-- 修复 Conda 与 ROS2 环境共存时的兼容性问题
-- 相机配置统一由配置文件管理
+## 安装
 
-## 使用方式
-
-使用方式与 v1.0 完全一致，详见 `docs/x1_vr_sdk使用文档.md`。
+激活 Python 3.10 环境，按本机架构选择一个 wheel：
 
 ```bash
-# 安装（会自动替换已安装的 v1.0，无需手动卸载）
-pip install x1_vr_sdk-1.1.0-py3-none-any.whl
+# x86_64
+python -m pip install ./publish/x86_64/x1_vr_sdk-1.2.0-cp310-cp310-linux_x86_64.whl
 
-# 后续步骤与 v1.0 一致
-xarm install
-xarm init --output my_config.yaml
-xarm check --config my_config.yaml
-xarm setup-can --config my_config.yaml
-xarm collect --config my_config.yaml
+# ARM64 / Jetson（二选一，不要与 x86 包同时安装）
+python -m pip install ./publish/aarch64/x1_vr_sdk-1.2.0-cp310-cp310-linux_aarch64.whl
 ```
 
-## 发布版本
+后续安装、配置、采集和排障见 [SDK 使用文档](docs/xarm_vr_sdk使用文档.md)。
 
-| 架构 | v1.0 | v1.1 |
-|------|------|------|
-| x86_64 | ✅ | ✅ |
-| aarch64 (Jetson) | ✅ | 即将发布 |
+## 内容
 
-## 升级注意事项
+- [使用文档](docs/xarm_vr_sdk使用文档.md)
+- [LeRobot 训练与策略部署](docs/LeRobot训练与策略部署说明.md)
+- [高级调参](docs/高级调参说明.md)
+- [VR 设备手册](docs/VR%20设备使用文档.pdf)
+- [多相机源码及说明](publish/multi_realsense/README.md)
 
-- 如果沿用 v1.0 的配置文件，建议重新生成（`xarm init`）并对照修改，以获取最新默认参数
+仓库中保留的 1.0/1.1 文件属于历史版本；当前交付请使用上面的 1.2.0 路径。新版本安装流程和设备检查以对应使用文档为准。
